@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Your Shopping Cart";
+}
+
+<h1>Your Shopping Cart</h1>
+
+<form method="post">
+    <label>Input your fullname:</label>
+    <input type="text" name="fullName" />
+    <br />
+
+    <label>Input your address:</label>
+    <input type="text" name="address" />
+    <br />
+
+    <label>Select supermarket:</label>
+    <select name="supermarket">
+        <option>WellMart</option>
+        <option>Silpo</option>
+        <option>ATB</option>
+    </select>
+    <br />
+
+    <label>Choose date:</label>
+    <input type="radio" name="date" value="8/11/2020" /> 8/11/2020
+    <input type="radio" name="date" value="8/12/2020" /> 8/12/2020
+    <input type="radio" name="date" value="8/13/2020" /> 8/13/2020
+    <br />
+
+    <label>Choose products:</label>
+    <select name="products">
+        <option>Milk</option>
+        <option>Bread</option>
+        <option>Cheese</option>
+    </select>
+    <br />
+
+    <input type="submit" value="Send" />
+</form>
+
+@if (ViewData["Message"] != null)
+{
+    <p>@ViewData["Message"]</p>
+}

@@ -1,0 +1,12 @@
+﻿@{
+    var supermarkets = ViewBag.Supermarkets as List<string>;
+}
+
+<h1>Our Supermarkets</h1>
+<p>There are @supermarkets.Count supermarkets:</p>
+<ul>
+    @foreach (var supermarket in supermarkets)
+    {
+        <li>@supermarket</li>
+    }
+</ul>

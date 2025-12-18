@@ -1,0 +1,8 @@
+﻿@{
+    var currentDay = DateTime.Now.DayOfWeek;
+    var greeting = currentDay == DayOfWeek.Saturday || currentDay == DayOfWeek.Sunday ? "Good Morning" : "Good Evening";
+}
+
+<h1>Greetings</h1>
+<p>The greeting is: @greeting</p>
+<p>Here in Ukraine, it's @currentDay</p>

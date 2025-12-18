@@ -1,0 +1,23 @@
+﻿@model ViewTask.Models.Product
+
+<form asp-action="Save" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <label>Name</label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name"></span>
+
+    <label>Price</label>
+    <input asp-for="Price" />
+    <span asp-validation-for="Price"></span>
+
+    <label>Description</label>
+    <input asp-for="Description" />
+    <span asp-validation-for="Description"></span>
+
+    <label>Type</label>
+    <select asp-for="Type" asp-items="Html.GetEnumSelectList<ProductType>()"></select>
+
+    <button type="submit">Save</button>
+</form>

@@ -1,0 +1,48 @@
+﻿using ViewTask.Models;
+
+namespace ViewTask.Services
+{
+    public class ProductService
+    {
+        private static List<Product>
+    _products = new();
+    private static int _nextId = 1;
+
+    public List<Product>
+        GetAll()
+        {
+        return _products;
+        }
+
+        public Product? GetById(int id)
+        {
+        return _products.FirstOrDefault(p => p.Id == id);
+        }
+
+        public void Save(Product product)
+        {
+        if (product.Id == 0)
+        {
+        product.Id = _nextId++;
+        _products.Add(product);
+        }
+        else
+        {
+        var old = GetById(product.Id);
+        if (old == null) return;
+
+        old.Name = product.Name;
+        old.Price = product.Price;
+        old.Description = product.Description;
+        old.Type = product.Type;
+        }
+        }
+
+        public void Delete(int id)
+        {
+        var p = GetById(id);
+        if (p != null)
+        _products.Remove(p);
+        }
+        }
+        }
